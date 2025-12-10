@@ -1,0 +1,21 @@
+{
+  "name": "airesume-monorepo",
+  "private": true,
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "dev:web": "cd apps/web && pnpm dev",
+    "dev:api": "cd apps/api && pnpm dev",
+    "dev": "pnpm -C apps/api dev & pnpm -C apps/web dev",
+    "lint": "pnpm -C apps/web lint",
+    "typecheck": "pnpm -C apps/web typecheck && pnpm -C apps/api typecheck",
+    "test": "pnpm -C apps/web test && pnpm -C apps/api test"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  }
+}
